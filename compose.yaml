@@ -1,8 +1,7 @@
-name: "dibs-containers"
+name: "dibs-w27"
 
 services:
     db:
-        container_name: dibs-takehome-db
         image: postgres:16-alpine
         environment:
             - POSTGRES_USER=${POSTGRES_USER}
@@ -11,16 +10,15 @@ services:
         volumes:
             - postgres_data:/var/lib/postgresql/data
         ports:
-            - 5432:5432
+            - "127.0.0.1:5432:5432"
         restart: always
         healthcheck:
-            test: ["CMD", "pg_isready", "-U", "${POSTGRES_USER}"]
+            test: ["CMD", "pg_isready", "-U", "${POSTGRES_USER}", "-d", "${POSTGRES_DB}"]
             interval: 10s
             timeout: 5s
             retries: 5
 
     backend:
-        container_name: dibs-takehome-backend
         build:
             context: ./backend
             target: dev
@@ -40,7 +38,7 @@ services:
             - API_PUBLIC_URL=${API_PUBLIC_URL:-http://localhost:8080}
             - UPLOAD_DIR=/app/uploads
         ports:
-            - 8080:8080
+            - "127.0.0.1:8080:8080"
         depends_on:
             db:
                 condition: service_healthy
