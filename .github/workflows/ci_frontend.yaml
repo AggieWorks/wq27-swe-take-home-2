@@ -3,7 +3,7 @@ on:
   pull_request:
     paths: ['frontend/**', '.github/workflows/ci_frontend.yaml']
   push:
-    branches: [main]
+    branches: [main, 'w27/pr-*']
 permissions:
   contents: read
 jobs:
