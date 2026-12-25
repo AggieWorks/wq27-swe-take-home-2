@@ -34,7 +34,7 @@ export default function SubmitDeal() {
         className="flex flex-col items-center justify-center rounded-none bg-transparent sm:flex-row sm:gap-3 sm:rounded-full sm:bg-secondary-foreground sm:px-4 sm:py-2"
       >
         <Image
-          src="add_deal_icon.svg"
+          src="/add_deal_icon.svg"
           width={28}
           height={28}
           alt="add deal icon"
@@ -44,7 +44,7 @@ export default function SubmitDeal() {
           Post a deal
         </p>
         <Image
-          src="mobile_add_deal_icon.svg"
+          src="/mobile_add_deal_icon.svg"
           width={28}
           height={28}
           alt="mobile add deal icon"

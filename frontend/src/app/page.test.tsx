@@ -1,57 +1,30 @@
-import { act, render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it } from "vitest";
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { getAllDeals } from "@/actions/deals";
 import Home from "@/app/page";
 
-describe("Home Page", () => {
-  beforeEach(() => {
-    document.body.innerHTML = "";
+vi.mock("@/actions/deals", () => ({ getAllDeals: vi.fn() }));
+vi.mock("@/components/deal/deal-list", () => ({
+  default: ({ deals, preserveOrder }: { deals: unknown[]; preserveOrder?: boolean }) => (
+    <p>{deals.length} results by {preserveOrder ? "date" : "likes"}</p>
+  ),
+}));
+
+afterEach(cleanup);
+
+describe("Deal feed", () => {
+  it("passes the search text through and keeps date ordering", async () => {
+    vi.mocked(getAllDeals).mockResolvedValueOnce([]);
+    const searchParams = Promise.resolve({ search: "tea & coffee", sortBy: "Date posted" });
+    render(await Home({ searchParams }));
+    expect(getAllDeals).toHaveBeenCalledWith("tea & coffee");
+    expect(screen.getByText("0 results by date")).toBeDefined();
   });
 
-  it("should render all elements without throwing", () => {
-    const searchParams = Promise.resolve({});
-    expect(
-      async () => await act(() => render(<Home searchParams={searchParams} />))
-    ).not.toThrow();
-  });
-
-  it("should render the phone number popup", () => {
-    const searchParams = Promise.resolve({});
-    act(() => render(<Home searchParams={searchParams} />));
-    expect(screen.findByText("Sign up for SMS notifications!")).toBeDefined();
-    expect(screen.findByText("Privacy Policy")).toBeDefined();
-  });
-
-  it("should render deals", () => {
-    const searchParams = Promise.resolve({});
-    act(() => render(<Home searchParams={searchParams} />));
-    expect(
-      screen.findByText("Bottomless mimosas and $5 off entrees")
-    ).toBeDefined();
-    expect(screen.findByText("Another Special")).toBeDefined();
-  });
-
-  it("should render the search bar", () => {
-    const searchParams = Promise.resolve({});
-    act(() => render(<Home searchParams={searchParams} />));
-    expect(screen.findByPlaceholderText("Search deals")).toBeDefined();
-  });
-
-  it("should render the submit deal button", () => {
-    const searchParams = Promise.resolve({});
-    act(() => render(<Home searchParams={searchParams} />));
-    expect(screen.findByText("Submit a Deal")).toBeDefined();
-  });
-
-  it("should render the logo", () => {
-    const searchParams = Promise.resolve({});
-    act(() => render(<Home searchParams={searchParams} />));
-    expect(screen.findByText("Dibs Deals")).toBeDefined();
-  });
-
-  it("should render the login button", () => {
-    const searchParams = Promise.resolve({});
-    act(() => render(<Home searchParams={searchParams} />));
-    expect(screen.findByText("Login")).toBeDefined();
+  it("defaults to popularity", async () => {
+    vi.mocked(getAllDeals).mockResolvedValueOnce([]);
+    render(await Home({ searchParams: Promise.resolve({}) }));
+    expect(screen.getByText("0 results by likes")).toBeDefined();
   });
 });

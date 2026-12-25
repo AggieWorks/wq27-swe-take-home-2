@@ -134,7 +134,7 @@ export default function DealsCard({
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Image
-                        src="verify-vector.svg"
+                        src="/verify-vector.svg"
                         alt="Verified checkmark"
                         width={24}
                         height={24}
@@ -169,7 +169,7 @@ export default function DealsCard({
                 -{deal.expiresOn.getUTCFullYear()}
               </p>
               <Image
-                src="hourglass.svg"
+                src="/hourglass.svg"
                 alt="hourglass emoji"
                 className="h-auto w-auto"
                 width={24}
