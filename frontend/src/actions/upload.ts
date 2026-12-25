@@ -12,6 +12,7 @@ const VALID_IMAGE_TYPES = ["image/jpeg", "image/png"];
 export async function getPresignedUrl(key: string) {
   const response = await fetch(`${appEnv.BASE_API_URL}/api/presigned-url`, {
     method: "POST",
+    credentials: "include",
     body: JSON.stringify({ key }),
   });
   const data = await response.json();
@@ -47,6 +48,7 @@ export async function uploadFile(presignedUrl: string, file: File) {
 
   const response = await fetch(presignedUrl, {
     method: "PUT",
+    credentials: "include",
     body: file,
     headers: {
       "Content-Type": file.type,

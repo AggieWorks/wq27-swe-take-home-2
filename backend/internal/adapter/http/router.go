@@ -99,10 +99,10 @@ func NewRouter(
 		// 		userHandler.SubOrUnsubUser(ctx, false)
 		// 	})
 		// }
-		apiGroup.PUT("/local-upload/*objectKey", localUploadHandler.Upload)
+		apiGroup.PUT("/local-upload/*objectKey", middleware.AuthMiddleware(), localUploadHandler.Upload)
 		presignedURLGroup := apiGroup.Group("/presigned-url")
 		{
-			presignedURLGroup.POST("", presignedUrlHandler.GeneratePresignedUrl)
+			presignedURLGroup.POST("", middleware.AuthMiddleware(), presignedUrlHandler.GeneratePresignedUrl)
 		}
 		authGroup := apiGroup.Group("/auth")
 		{
