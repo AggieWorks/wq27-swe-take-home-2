@@ -1,9 +1,12 @@
 package http
 
 import (
+	"bytes"
 	"context"
 	"encoding/gob"
 	"encoding/json"
+	"image"
+	"image/png"
 	"net/http/httptest"
 	"net/url"
 	"strings"
@@ -190,6 +193,24 @@ func TestStarterFlows(t *testing.T) {
 	}
 	profile := request("GET", "/api/user/"+aid, "", "", 200)
 	assert.JSONEq(t, `{"nickname":"alice","id":"`+aid+`"}`, profile.Body.String())
+	// Exercise the real upload middleware and the same temporary storage
+	// served by the public image route.
+	var picture bytes.Buffer
+	if err := png.Encode(&picture, image.NewRGBA(image.Rect(0, 0, 2, 2))); err != nil {
+		t.Fatal(err)
+	}
+	key := aid + "/be21d1ae-94e3-4ea4-95f7-984f31cfa34a"
+	upload := "/api/local-upload/" + key
+	read := "/uploads/" + key
+	request("PUT", upload, "", picture.String(), 401)
+	request("PUT", upload, b, picture.String(), 403)
+	request("PUT", upload, a, "not an image", 415)
+	request("PUT", upload, a, strings.Repeat("x", (5<<20)+1), 413)
+	request("GET", read, "", "", 404)
+	request("PUT", upload, a, picture.String(), 200)
+	request("PUT", upload, a, picture.String(), 409)
+	assert.Equal(t, picture.Bytes(), request("GET", read, "", "", 200).Body.Bytes())
+
 	var shop model.Business
 	for _, name := range []string{"First", "Second"} {
 		w := request("POST", "/api/business", a, `{"name":"`+name+`"}`, 201)
@@ -215,4 +236,7 @@ func TestStarterFlows(t *testing.T) {
 	assert.JSONEq(t, `{"numLikes":1,"liked":true}`, request("GET", likes, b, "", 200).Body.String())
 	request("DELETE", likes, b, "", 200)
 	assert.JSONEq(t, `{"numLikes":0,"liked":false}`, request("GET", likes, b, "", 200).Body.String())
+	request("POST", "/api/auth/logout", a, "", 200)
+	request("PUT", upload, a, picture.String(), 401)
+	request("PUT", path, a, payload, 401)
 }
