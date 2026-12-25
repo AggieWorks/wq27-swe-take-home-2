@@ -3,7 +3,9 @@ package handler
 import (
 	"log"
 	"net/http"
+	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/aggieworks/dibs/internal/config"
 	"github.com/aggieworks/dibs/internal/core/model"
@@ -32,6 +34,11 @@ func NewDealHandler(cfg *config.Config, dealSvc port.DealService, likeSvc port.L
 
 // ListDeals retrieves all deals from service.
 func (h *DealHandler) ListDeals(ctx *gin.Context) {
+	values := ctx.Request.URL.Query()["search"]
+	if len(values) > 1 || (len(values) == 1 && (len(values[0]) > 512 || strings.ContainsRune(values[0], 0) || !utf8.ValidString(values[0]))) {
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Use one search term of up to 512 bytes"})
+		return
+	}
 	searchTerm := ctx.Query("search")
 	var deals []model.Deal
 	var err error

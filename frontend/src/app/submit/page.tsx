@@ -252,11 +252,10 @@ export default function SubmitForm() {
   >([]);
   const [isNewBusiness, setIsNewBusiness] = useState(false);
 
-  // Modify the existing getExistingBusinesses to update the businesses state
-  const getExistingBusinesses = async (businessName: string) => {
+  const getExistingBusinesses = async () => {
     try {
       const response = await fetch(
-        `${appEnv.BASE_API_URL}/api/business?name=${encodeURIComponent(businessName)}`
+        `${appEnv.BASE_API_URL}/api/business`
       );
       if (!response.ok) {
         throw new Error("Failed to fetch businesses");
@@ -504,7 +503,7 @@ export default function SubmitForm() {
                         value={field.value || ""}
                         onOpenChange={(open) => {
                           if (open) {
-                            getExistingBusinesses("");
+                            getExistingBusinesses();
                           }
                         }}
                         onValueChange={(value) => {

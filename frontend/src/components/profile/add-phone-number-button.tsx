@@ -22,7 +22,7 @@ export default function AddPhoneNumberButton(props: ButtonProps) {
     <div>
       <Image
         className="cursor-pointer"
-        src="add_phone_number_icon.svg"
+        src="/add_phone_number_icon.svg"
         width={18}
         height={18}
         onClick={handleClick}

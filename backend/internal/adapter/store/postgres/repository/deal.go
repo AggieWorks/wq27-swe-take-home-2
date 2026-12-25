@@ -2,7 +2,6 @@ package repository
 
 import (
 	"context"
-	"errors"
 
 	"github.com/aggieworks/dibs/internal/core/model"
 	"gorm.io/gorm"
@@ -54,11 +53,6 @@ func (r *DealRepository) GetDealsByUserId(ctx context.Context, userId string) ([
 		return []model.Deal{}, err
 	}
 
-	// If no deals found, return empty array rather than null
-	if len(deals) == 0 {
-		return []model.Deal{}, errors.New("no deals found")
-	}
-
 	return deals, nil
 }
 
@@ -74,11 +68,6 @@ func (r *DealRepository) GetDealsBySearchTerm(ctx context.Context, searchTerm st
 			"%"+searchTerm+"%", "%"+searchTerm+"%", "%"+searchTerm+"%", "%"+searchTerm+"%").
 		Find(&deals).Error; err != nil {
 		return []model.Deal{}, err
-	}
-
-	// If no deals found, return empty array rather than null
-	if len(deals) == 0 {
-		return []model.Deal{}, errors.New("no deals found")
 	}
 
 	return deals, nil

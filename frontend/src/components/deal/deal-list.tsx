@@ -8,9 +8,11 @@ import { DealsListLayout } from "./deals-list-layout";
 export default async function DealsList({
   deals: propDeals,
   search,
+  preserveOrder = false,
 }: {
   deals?: Deal[];
   search?: string;
+  preserveOrder?: boolean;
 }) {
   const deals: Deal[] = propDeals || (await getAllDeals(search));
 
@@ -24,9 +26,9 @@ export default async function DealsList({
     })
   );
 
-  const sortedDeals = [...dealsWithLikes].sort(
-    (a, b) => b.numLikes - a.numLikes
-  );
+  const sortedDeals = preserveOrder
+    ? dealsWithLikes
+    : [...dealsWithLikes].sort((a, b) => b.numLikes - a.numLikes);
 
   const today = new Date().getDay();
   const todayDate = new Date();
