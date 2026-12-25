@@ -8,12 +8,12 @@ import { appEnv } from "@/lib/env";
 import { DealInsert, dealSchema, likeSchema } from "@/types/types";
 
 export const getAllDeals = async (search?: string) => {
-  console.log("Getting deals...");
 
   // Call API route to get all deals
   const response = await fetch(
-    `${appEnv.BASE_API_URL}/api/deal${search ? `?search=${search}` : ""}`
+    `${appEnv.BASE_API_URL}/api/deal${search ? `?search=${encodeURIComponent(search)}` : ""}`
   );
+  if (!response.ok) throw new Error("Unable to load deals. Check the API and search term.");
   const dealsData = await response.json();
 
   // Validate response data as an array of deals
@@ -25,12 +25,10 @@ export const getAllDeals = async (search?: string) => {
   }
 
   // Response data is valid, return it
-  console.log("Successfully retrieved deals:", parsed.data);
   return parsed.data;
 };
 
 export const getDealById = async (id: string) => {
-  console.log("Getting deal by ID:", id);
 
   // Call API route to get deal by ID
   const response = await fetch(`${appEnv.BASE_API_URL}/api/deal/${id}`);
@@ -45,12 +43,10 @@ export const getDealById = async (id: string) => {
   }
 
   // Response data is valid, return it
-  console.log("Successfully retrieved deal:", parsed.data);
   return parsed.data;
 };
 
 export const getDealsByUser = async (userId: string) => {
-  console.log("Getting deals from user:", userId);
 
   // Call API route to get deal by ID
   const response = await fetch(
@@ -72,14 +68,12 @@ export const getDealsByUser = async (userId: string) => {
   }
 
   // Response data is valid, return it
-  console.log("Successfully retrieved deals:", parsed.data);
   return parsed.data;
 };
 
 export const createDeal = async (
   deal: DealInsert & { businessName?: string }
 ) => {
-  console.log("Creating deal:", deal);
   const cookie = (await cookies()).get("session")?.value;
 
   let businessId = deal.businessId;
@@ -89,7 +83,6 @@ export const createDeal = async (
     businessId === "000-0000-0000-0000-0000-0000-0000-0000" &&
     deal.businessName
   ) {
-    console.log("Creating new business with name:", deal.businessName);
 
     const newBusiness = {
       name: deal.businessName,
@@ -140,8 +133,7 @@ export const createDeal = async (
   });
 
   if (!response.ok) {
-    const errorText = await response.text();
-    console.error("Failed to create deal:", response.status, errorText);
+    console.error("Failed to create deal:", response.status);
     return null;
   }
 
@@ -156,7 +148,6 @@ export const createDeal = async (
   }
 
   // Response data is valid, return it
-  console.log("Successfully created deal:", parsed.data);
   return parsed.data;
 };
 
@@ -187,7 +178,6 @@ export const getDealLikeInfo = async (dealId: string) => {
   }
 
   // Response data is valid, return it
-  console.log("Successfully retrieved like info:", parsed.data);
   return parsed.data;
 };
 
@@ -213,7 +203,6 @@ export const likeDeal = async (dealId: string) => {
   }
 
   // Response data is valid, return it
-  console.log("Successfully liked deal:", parsed.data);
   return parsed.data;
 };
 
@@ -235,7 +224,6 @@ export const unlikeDeal = async (dealId: string) => {
   }
 
   // Response data is valid, return it
-  console.log("Successfully unliked deal:", dealId);
   return;
 };
 
@@ -267,7 +255,6 @@ export const updateDeal = async (dealId: string, updatedDeal: DealInsert) => {
   }
 
   // Response data is valid, return it
-  console.log("Successfully updated deal:", parsed.data);
   return parsed.data;
 };
 
@@ -288,6 +275,5 @@ export const deleteDeal = async (dealId: string) => {
   }
 
   // Response data is valid, return it
-  console.log("Successfully deleted deal:", dealId);
   return;
 };
