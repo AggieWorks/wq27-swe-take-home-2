@@ -65,7 +65,7 @@ func (s *OAuthService) SignInWithProvider(writer http.ResponseWriter, request *h
 		return
 	}
 
-	url := s.oauthCfg.AuthCodeURL("state", oauth2.AccessTypeOffline)
+	url := s.oauthCfg.AuthCodeURL(request.URL.Query().Get("state"), oauth2.AccessTypeOffline)
 	http.Redirect(writer, request, url, http.StatusTemporaryRedirect)
 }
 
@@ -85,7 +85,8 @@ func (s *OAuthService) CallbackHandler(writer http.ResponseWriter, request *http
 	}
 
 	// Validate Scope
-	if !validateScope(token.Extra("scope").(string)) {
+	scope, ok := token.Extra("scope").(string)
+	if !ok || !validateScope(scope) {
 		http.Error(writer, "Invalid scope", http.StatusForbidden)
 		return nil, errors.New("invalid scope")
 	}

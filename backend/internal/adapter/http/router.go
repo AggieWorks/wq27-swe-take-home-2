@@ -34,7 +34,9 @@ func NewRouter(
 		gin.SetMode(gin.ReleaseMode)
 	}
 
-	router := gin.Default()
+	// Avoid logging OAuth callback parameters and user search terms.
+	router := gin.New()
+	router.Use(gin.Recovery())
 
 	// Use session adapter to manage authenticated sessions
 	router.Use(sessionAdapter.LoadAndSave)
