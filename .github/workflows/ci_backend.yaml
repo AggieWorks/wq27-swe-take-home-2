@@ -5,8 +5,10 @@ on:
         paths:
             - backend/**
     push:
-        paths:
-            - backend/**
+        branches: [main, 'w27/pr-*']
+
+permissions:
+    contents: read
 
 defaults:
     run:
