@@ -1,8 +1,6 @@
 module github.com/aggieworks/dibs
 
-go 1.23.2
-
-toolchain go1.23.5
+go 1.27.0
 
 require (
 	github.com/39george/scs_gin_adapter v0.1.2

@@ -1,0 +1,3 @@
+# Applicant archives use the pinned pnpm lock and do not run organization CI.
+frontend/package-lock.json export-ignore
+.github/workflows export-ignore
