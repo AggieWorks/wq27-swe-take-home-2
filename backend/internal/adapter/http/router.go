@@ -34,7 +34,9 @@ func NewRouter(
 		gin.SetMode(gin.ReleaseMode)
 	}
 
-	router := gin.Default()
+	// Avoid logging OAuth callback parameters and user search terms.
+	router := gin.New()
+	router.Use(gin.Recovery())
 
 	// Use session adapter to manage authenticated sessions
 	router.Use(sessionAdapter.LoadAndSave)
@@ -53,9 +55,9 @@ func NewRouter(
 			businessGroup.GET("", businessHandler.ListBusinesses)
 			businessGroup.GET(":id", businessHandler.GetBusinessByID)
 			businessGroup.GET("name/:name", businessHandler.GetBusinessByName)
-			businessGroup.POST("", businessHandler.CreateBusiness)
-			businessGroup.PUT(":id", businessHandler.UpdateBusinessByID)
-			businessGroup.DELETE(":id", businessHandler.DeleteBusinessByID)
+			businessGroup.POST("", middleware.AuthMiddleware(), businessHandler.CreateBusiness)
+			businessGroup.PUT(":id", middleware.AuthMiddleware(), businessHandler.UpdateBusinessByID)
+			businessGroup.DELETE(":id", middleware.AuthMiddleware(), businessHandler.DeleteBusinessByID)
 		}
 		// businessHourGroup := apiGroup.Group("/business_hour")
 		// {
