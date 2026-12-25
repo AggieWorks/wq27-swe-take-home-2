@@ -58,7 +58,7 @@ func (h *UserHandler) GetUserByID(ctx *gin.Context) {
 		return
 	}
 
-	ctx.JSON(http.StatusOK, &user)
+	ctx.JSON(http.StatusOK, gin.H{"id": user.Id, "nickname": user.Nickname})
 }
 
 // UpdateUser updates the current user's info

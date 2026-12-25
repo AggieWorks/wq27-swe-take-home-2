@@ -94,6 +94,7 @@ export const createDeal = async (
       {
         method: "POST",
         headers: {
+          Cookie: `session=${cookie}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify(newBusiness),
