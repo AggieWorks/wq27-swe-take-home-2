@@ -3,7 +3,7 @@ on:
   pull_request:
     paths: ['backend/**', 'compose.yaml', 'scripts/seed.sh', '.env.example', '.github/workflows/ci_backend.yaml']
   push:
-    branches: [main]
+    branches: [main, 'w27/pr-*']
 permissions:
   contents: read
 jobs:
