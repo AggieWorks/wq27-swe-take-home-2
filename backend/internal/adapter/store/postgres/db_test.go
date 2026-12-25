@@ -14,12 +14,15 @@ func TestNewPostgres(t *testing.T) {
 	ctx := context.Background()
 
 	pgContainer, err := testhelpers.CreateTestPostgresContainer(ctx)
+	if err != nil {
+		t.Fatalf("start test Postgres: %v", err)
+	}
+
 	defer func() {
 		if err := testcontainers.TerminateContainer(pgContainer.PostgresContainer); err != nil {
 			t.Error(err)
 		}
 	}()
-	assert.NoError(t, err)
 
 	db := NewPostgres(pgContainer.DBCfg)
 	assert.NotNil(t, db)

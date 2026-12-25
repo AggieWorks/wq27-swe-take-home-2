@@ -14,7 +14,14 @@ func TestNewUserRepository(t *testing.T) {
 	ctx := context.Background()
 
 	pgContainer, err := testhelpers.CreateTestPostgresContainer(ctx)
-	assert.NoError(t, err)
+	if err != nil {
+		t.Fatalf("start test Postgres: %v", err)
+	}
+	t.Cleanup(func() {
+		if err := pgContainer.Terminate(context.Background()); err != nil {
+			t.Error(err)
+		}
+	})
 
 	db := postgres.NewPostgres(pgContainer.DBCfg)
 
