@@ -85,6 +85,21 @@ func (mr *MockBusinessRepositoryMockRecorder) GetAllBusinesses(ctx any) *gomock.
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetAllBusinesses", reflect.TypeOf((*MockBusinessRepository)(nil).GetAllBusinesses), ctx)
 }
 
+// GetBusinessByCusineType mocks base method.
+func (m *MockBusinessRepository) GetBusinessByCusineType(ctx context.Context, cusineType string) ([]model.Business, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetBusinessByCusineType", ctx, cusineType)
+	ret0, _ := ret[0].([]model.Business)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetBusinessByCusineType indicates an expected call of GetBusinessByCusineType.
+func (mr *MockBusinessRepositoryMockRecorder) GetBusinessByCusineType(ctx, cusineType any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetBusinessByCusineType", reflect.TypeOf((*MockBusinessRepository)(nil).GetBusinessByCusineType), ctx, cusineType)
+}
+
 // GetBusinessById mocks base method.
 func (m *MockBusinessRepository) GetBusinessById(ctx context.Context, id string) (*model.Business, error) {
 	m.ctrl.T.Helper()
@@ -196,6 +211,21 @@ func (m *MockBusinessService) GetAllBusinesses(ctx context.Context) ([]model.Bus
 func (mr *MockBusinessServiceMockRecorder) GetAllBusinesses(ctx any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetAllBusinesses", reflect.TypeOf((*MockBusinessService)(nil).GetAllBusinesses), ctx)
+}
+
+// GetBusinessByCusineType mocks base method.
+func (m *MockBusinessService) GetBusinessByCusineType(ctx context.Context, cusineType string) ([]model.Business, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetBusinessByCusineType", ctx, cusineType)
+	ret0, _ := ret[0].([]model.Business)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetBusinessByCusineType indicates an expected call of GetBusinessByCusineType.
+func (mr *MockBusinessServiceMockRecorder) GetBusinessByCusineType(ctx, cusineType any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetBusinessByCusineType", reflect.TypeOf((*MockBusinessService)(nil).GetBusinessByCusineType), ctx, cusineType)
 }
 
 // GetBusinessById mocks base method.
