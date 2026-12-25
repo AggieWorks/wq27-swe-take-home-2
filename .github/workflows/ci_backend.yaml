@@ -49,6 +49,33 @@ jobs:
           test "$(counts)" = '3|10|3'
           sh scripts/seed.sh
           test "$(counts)" = '3|10|3'
+          docker compose exec -T db sh -c 'psql -X -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' <<'SQL'
+          BEGIN;
+          DO $checks$
+          BEGIN
+            IF (SELECT array_agg(version_id ORDER BY id) FROM goose_db_version
+                WHERE is_applied AND version_id > 0)
+               IS DISTINCT FROM ARRAY(SELECT generate_series(1,11)::bigint) THEN
+              RAISE EXCEPTION 'Unexpected migration sequence';
+            END IF;
+            INSERT INTO business(name,address,image) VALUES
+              ('Test A','',''), ('Test B','',''), ('Test C','Test address','');
+            BEGIN
+              INSERT INTO business(name,address,image) VALUES ('Test D','Test address','');
+              RAISE EXCEPTION 'Duplicate address was accepted';
+            EXCEPTION WHEN unique_violation THEN
+              NULL;
+            END;
+            BEGIN
+              UPDATE deal SET business_id = '00000000-0000-0000-0000-000000000000';
+              RAISE EXCEPTION 'Missing business was accepted';
+            EXCEPTION WHEN foreign_key_violation THEN
+              NULL;
+            END;
+          END;
+          $checks$;
+          ROLLBACK;
+          SQL
           docker compose restart db
           docker compose up -d --wait db
           docker compose restart backend
