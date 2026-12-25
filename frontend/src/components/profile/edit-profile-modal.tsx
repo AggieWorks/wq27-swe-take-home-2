@@ -63,7 +63,7 @@ const EditProfileModal = (props: ModalProps) => {
         <Image
           className="absolute right-[3rem] top-[3rem] cursor-pointer"
           onClick={handleClose}
-          src="x.svg"
+          src="/x.svg"
           width={14.13}
           height={14.13}
           alt="close"
