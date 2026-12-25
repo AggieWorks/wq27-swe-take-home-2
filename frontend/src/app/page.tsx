@@ -64,7 +64,7 @@ export default async function Home({
   return (
     <>
       <Head>
-        <link rel="canonical" href="http://dibs.deals" key="canonical" />
+        <link rel="canonical" href="http://localhost:3000" key="canonical" />
       </Head>
       <main className="px-4 xs:px-8 sm:px-16">
         <DealsList deals={deals} preserveOrder={sortByPostedDate} />
