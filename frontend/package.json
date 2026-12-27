@@ -59,7 +59,7 @@
     "eslint-config-prettier": "^10.0.1",
     "eslint-plugin-prettier": "^5.2.3",
     "eslint-plugin-simple-import-sort": "^12.1.1",
-    "jsdom": "^26.0.0",
+    "jsdom": "27.1.0",
     "msw": "^2.7.1",
     "postcss": "^8",
     "prettier": "3.5.1",
@@ -89,7 +89,9 @@
       "browserslist@>=4 <4.28.7": "4.28.8",
       "js-yaml@>=4 <4.3.2": "4.3.2",
       "minimatch@>=9 <9.0.7": "9.0.9",
-      "vite": "6.4.6"
+      "vite": "6.4.6",
+      "ws@^8": "8.23.0",
+      "parse5@^8": "8.1.1"
     }
   }
 }
