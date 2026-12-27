@@ -33,10 +33,10 @@
     "framer-motion": "^12.15.0",
     "jotai": "^2.12.1",
     "lucide-react": "^0.475.0",
-    "next": "15.1.7",
+    "next": "15.5.31",
     "posthog-js": "^1.222.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
+    "react": "^19.0.9",
+    "react-dom": "^19.0.9",
     "react-hook-form": "^7.55.0",
     "react-phone-number-input": "^3.4.9",
     "tailwind-merge": "^3.0.1",
@@ -55,7 +55,7 @@
     "@vitejs/plugin-react": "^4.3.4",
     "@vitest/eslint-plugin": "^1.1.32-beta.3",
     "eslint": "^9",
-    "eslint-config-next": "15.1.7",
+    "eslint-config-next": "15.5.31",
     "eslint-config-prettier": "^10.0.1",
     "eslint-plugin-prettier": "^5.2.3",
     "eslint-plugin-simple-import-sort": "^12.1.1",
@@ -69,6 +69,9 @@
     "vite-tsconfig-paths": "^5.1.4",
     "vitest": "^3.0.6"
   },
-  "engines": { "node": "22.x", "pnpm": "10.33.0" },
+  "engines": {
+    "node": "22.x",
+    "pnpm": "10.33.0"
+  },
   "packageManager": "pnpm@10.33.0"
 }
