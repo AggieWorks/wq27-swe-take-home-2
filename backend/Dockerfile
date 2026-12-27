@@ -1,5 +1,5 @@
 # Base image for building the Go application
-FROM golang:1.23-alpine AS builder
+FROM golang:1.27-alpine AS builder
 
 WORKDIR /app
 
@@ -24,11 +24,11 @@ EXPOSE 8080
 CMD ["./main"]
 
 # Development stage with air for hot reloading
-FROM golang:1.23-alpine AS dev
+FROM golang:1.27-alpine AS dev
 
 WORKDIR /app
 
-# Pin air: @latest currently requires Go 1.26+ (see golang:1.23-alpine base image).
+# Pin the development reloader independently of the Go image.
 RUN go install github.com/air-verse/air@v1.61.7
 
 COPY go.mod go.sum ./
