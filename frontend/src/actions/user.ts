@@ -79,7 +79,7 @@ export const subscribe = async (phoneNumber: string) => {
   const parsed = userSchema.safeParse(data);
 
   if (!parsed.success) {
-    throw new Error(parsed.error.errors.join(", "));
+    throw new Error(parsed.error.issues.map((issue) => issue.message).join(", "));
   }
 
   return parsed.data;
