@@ -16,7 +16,9 @@ export default function Search() {
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (search.trim() === "") {
-      router.push(window.location.pathname);
+      setSearch("");
+      // Clear the stale results even when a client transition stalls.
+      window.location.assign(window.location.pathname);
     } else {
       // Track search event in PostHog
       captureAnalytics("search_performed", {
