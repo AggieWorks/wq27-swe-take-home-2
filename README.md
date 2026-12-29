@@ -122,4 +122,4 @@ If you already committed all changes, skip the extra commit. If origin already e
 - [ ] Report time spent, setup interruptions, known limitations and unfinished work.
 - [ ] Include AI disclosure and credits. Optional screenshots or a short demo must stay private.
 
-We evaluate working behavior, backend and data decisions, usability, maintainability, verification and your explanation. A small feature that works reliably can earn full credit. We give partial credit for demonstrated work and do not award extra points for extra scope.
+We’ll review your feature, how you approached the problem, and how your changes fit into the existing codebase. Be ready to walk us through your implementation, explain a tradeoff you made, and show how you verified that it works. Keep your scope manageable within the five-hour limit. A focused, well-executed feature is plenty.
