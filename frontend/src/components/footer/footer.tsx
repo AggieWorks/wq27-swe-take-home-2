@@ -17,25 +17,12 @@ export default function Footer() {
         </div>
 
         {/* Right-Aligned Sections */}
-        <div className="grid grid-cols-2 gap-4 xs:grid-cols-3 sm:gap-16">
-          {/* Help */}
-          <div className="flex flex-col gap-4">
-            <h3 className="text-sm font-bold text-t-dark">Help</h3>
-            <Link
-              href="https://docs.google.com/forms/d/1jtBG37XItoIlTqs1DAXIdErZ6a1GiykIrWbKNa7J1ik/viewform?usp=sf_link"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-small text-[0.75rem] text-black transition-colors hover:text-secondary hover:underline"
-            >
-              Feedback Form
-            </Link>
-          </div>
-
+        <div className="grid grid-cols-2 gap-4 sm:gap-16">
           {/* Learn More */}
           <div className="flex flex-col gap-4">
             <h3 className="text-sm font-bold text-t-dark">Learn More</h3>
             <Link
-              href="privacy-policy.html"
+              href="/privacy-policy.html"
               className="text-small text-[0.75rem] text-black transition-colors hover:text-secondary hover:underline"
             >
               Privacy Policy

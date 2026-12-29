@@ -26,7 +26,7 @@ export function DealsListLayout({
           <div className="flex items-center gap-1">
             <span className="text-lg font-semibold">Dibs Exclusive Deals</span>
             <Image
-              src="star.svg"
+              src="/star.svg"
               className="mb-[6px] h-auto w-auto"
               alt="star emoji"
               width={24}
@@ -59,7 +59,7 @@ export function DealsListLayout({
           <div className="flex items-center gap-1">
             <span className="text-lg font-semibold">Expiring Soon</span>
             <Image
-              src="hourglass.svg"
+              src="/hourglass.svg"
               className="mb-[6px] h-auto w-auto"
               alt="hourglass emoji"
               width={24}

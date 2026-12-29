@@ -37,7 +37,11 @@ const dealFormSchema = z.object({
   description: z.string().optional(),
   store: z.string().min(1, "Store name is required"),
   redeemInstructions: z.string().optional(),
-  redeemImage: z.instanceof(FileList).optional(),
+  redeemImage: z
+    .custom<FileList>(
+      (value) => typeof FileList !== "undefined" && value instanceof FileList
+    )
+    .optional(),
   expiresOn: z.string().optional(),
   recurrenceUnit: recurrenceTypeEnum.optional(),
   recurrenceDays: z.array(z.number().min(0).max(6)).optional(),

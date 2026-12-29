@@ -3,6 +3,8 @@ import Head from "next/head";
 import { getAllDeals } from "@/actions/deals";
 import DealsList from "@/components/deal/deal-list";
 
+export const dynamic = "force-dynamic";
+
 export default async function Home({
   searchParams,
 }: {
@@ -55,17 +57,17 @@ export default async function Home({
     if (sortByPostedDate) {
       return temp.sort((a, b) => { return b.createdAt.getTime() - a.createdAt.getTime() });
     }
-    // temp is sorted by likes, by default
+    // DealsList loads like counts for the default ordering.
     return temp;
   })()
 
   return (
     <>
       <Head>
-        <link rel="canonical" href="http://dibs.deals" key="canonical" />
+        <link rel="canonical" href="http://localhost:3000" key="canonical" />
       </Head>
       <main className="px-4 xs:px-8 sm:px-16">
-        <DealsList deals={deals} />
+        <DealsList deals={deals} preserveOrder={sortByPostedDate} />
       </main>
     </>
   );

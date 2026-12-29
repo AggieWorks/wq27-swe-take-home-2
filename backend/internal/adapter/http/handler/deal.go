@@ -3,7 +3,9 @@ package handler
 import (
 	"log"
 	"net/http"
+	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/aggieworks/dibs/internal/config"
 	"github.com/aggieworks/dibs/internal/core/model"
@@ -32,6 +34,11 @@ func NewDealHandler(cfg *config.Config, dealSvc port.DealService, likeSvc port.L
 
 // ListDeals retrieves all deals from service.
 func (h *DealHandler) ListDeals(ctx *gin.Context) {
+	values := ctx.Request.URL.Query()["search"]
+	if len(values) > 1 || (len(values) == 1 && (len(values[0]) > 512 || strings.ContainsRune(values[0], 0) || !utf8.ValidString(values[0]))) {
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Use one search term of up to 512 bytes"})
+		return
+	}
 	searchTerm := ctx.Query("search")
 	var deals []model.Deal
 	var err error
@@ -89,6 +96,17 @@ func (h *DealHandler) CreateDeal(ctx *gin.Context) {
 		return
 	}
 
+	actor, _ := ctx.MustGet("user").(*model.User)
+	if actor == nil {
+		ctx.AbortWithStatus(http.StatusUnauthorized)
+		return
+	}
+	deal.Id = uuid.Nil
+	deal.UserId = actor.Id
+	deal.IsVerified = false
+	deal.IsExclusive = false
+	deal.CreatedAt = time.Now().UTC()
+	deal.UpdatedAt = deal.CreatedAt
 	// First, try to find business by ID
 	business, err := h.businessSvc.GetBusinessById(ctx, deal.BusinessId.String())
 	if err != nil {
@@ -128,6 +146,19 @@ func (h *DealHandler) UpdateDealByID(ctx *gin.Context) {
 		return
 	}
 
+	actor, _ := ctx.MustGet("user").(*model.User)
+	if actor == nil || actor.Id != origDeal.UserId {
+		ctx.AbortWithStatus(http.StatusForbidden)
+		return
+	}
+	deal.UserId = origDeal.UserId
+	deal.IsExclusive = origDeal.IsExclusive
+	business, err := h.businessSvc.GetBusinessById(ctx, deal.BusinessId.String())
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid business ID"})
+		return
+	}
+	deal.Business = business
 	// Parse deal ID
 	uuid, err := uuid.Parse(id)
 	if err != nil {
@@ -178,7 +209,7 @@ func (h *DealHandler) DeleteDealByID(ctx *gin.Context) {
 	}
 
 	if userModel.Id != dealToDelete.UserId {
-		ctx.JSON(http.StatusUnauthorized, gin.H{"error": "Unauthorized to delete deal"})
+		ctx.JSON(http.StatusForbidden, gin.H{"error": "Unauthorized to delete deal"})
 		return
 	}
 

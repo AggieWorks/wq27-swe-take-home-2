@@ -38,7 +38,6 @@ export const updateUser = async (user: UserUpdate) => {
   });
   const data = await response.json();
 
-  console.log(data);
 
   // Validate response data as user
   const parsed = userSchema.safeParse(data);
@@ -49,7 +48,6 @@ export const updateUser = async (user: UserUpdate) => {
   }
 
   // Response data is valid, return it
-  console.log("Successfully updated user:", parsed.data);
   return parsed.data;
 };
 export const signout = async () => {
@@ -81,7 +79,7 @@ export const subscribe = async (phoneNumber: string) => {
   const parsed = userSchema.safeParse(data);
 
   if (!parsed.success) {
-    throw new Error(parsed.error.errors.join(", "));
+    throw new Error(parsed.error.issues.map((issue) => issue.message).join(", "));
   }
 
   return parsed.data;
@@ -95,7 +93,7 @@ export const getUserById = async (userId: string) => {
     },
   });
   const data = await response.json();
-  const parsed = userSchema.safeParse(data);
+  const parsed = userSchema.pick({ id: true, nickname: true }).safeParse(data);
 
   if (!parsed.success) {
     console.error("Invalid response for user:", parsed.error);

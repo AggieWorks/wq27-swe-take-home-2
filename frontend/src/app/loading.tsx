@@ -6,7 +6,7 @@ export default function Loading() {
   return (
     <>
       <Head>
-        <link rel="canonical" href="http://dibs.deals" key="canonical" />
+        <link rel="canonical" href="http://localhost:3000" key="canonical" />
       </Head>
       <main className="fullscreen-minus-header px-4 pt-10 xs:px-8 sm:px-16">
         <DealsListLayout
