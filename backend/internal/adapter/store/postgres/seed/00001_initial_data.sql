@@ -15,34 +15,34 @@ INSERT INTO
 VALUES
   (
     '823e4567-e89b-12d3-a456-426614174000',
-    '+14437990239',
-    TRUE,
+    NULL,
+    FALSE,
     'admin',
-    'dibs.ucd@gmail.com',
-    'Dibs',
+    'student1@example.invalid',
+    'Student 1',
     now(),
     now()
   ),
   (
     '723e4567-e89b-12d3-a456-426614174000',
-    '+14437990238',
-    TRUE,
+    NULL,
+    FALSE,
     'user',
-    'aggieworksatucd@gmail.com',
-    'AggieWorks',
+    'student2@example.invalid',
+    'Student 2',
     now(),
     now()
   ),
   (
     '923e4567-e89b-12d3-a456-426614174000',
-    '+14437990240',
-    TRUE,
+    NULL,
+    FALSE,
     'user',
-    'bobby@gmail.com',
-    'Bobby',
+    'student3@example.invalid',
+    'Student 3',
     now(),
     now()
-  );
+  ) ON CONFLICT (id) DO NOTHING;
 
 -- Insert Deals
 INSERT INTO
@@ -233,7 +233,7 @@ VALUES
     '{0}',
     NULL,
     'b23e4567-e89b-12d3-a456-426614174009'
-  );
+  ) ON CONFLICT (id) DO NOTHING;
 
 -- Insert Likes
 INSERT INTO
@@ -253,7 +253,7 @@ VALUES
     '923e4567-e89b-12d3-a456-426614174000',
     '517e125b-003c-435e-bded-dcbb9ccfbb5f',
     now()
-  );
+  ) ON CONFLICT (user_id, deal_id) DO NOTHING;
 
 -- +goose Down
 -- SQL for seeding down

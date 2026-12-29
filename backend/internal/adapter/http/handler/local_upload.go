@@ -1,14 +1,11 @@
 package handler
 
 import (
-	"fmt"
-	"io"
 	"net/http"
-	"net/url"
-	"os"
-	"path/filepath"
 	"strings"
 
+	"github.com/aggieworks/dibs/internal/adapter/store/localupload"
+	"github.com/aggieworks/dibs/internal/core/model"
 	"github.com/gin-gonic/gin"
 )
 
@@ -21,50 +18,11 @@ func NewLocalUploadHandler(uploadDir string) *LocalUploadHandler {
 }
 
 func (h *LocalUploadHandler) Upload(ctx *gin.Context) {
-	objectKey, err := decodeObjectKey(ctx.Param("objectKey"))
-	if err != nil {
-		ctx.JSON(http.StatusBadRequest, gin.H{"error": "Invalid object key"})
+	user, _ := ctx.MustGet("user").(*model.User)
+	if user == nil {
+		ctx.AbortWithStatus(http.StatusUnauthorized)
 		return
 	}
-
-	destPath := filepath.Join(h.uploadDir, filepath.FromSlash(objectKey))
-	if err := os.MkdirAll(filepath.Dir(destPath), 0o755); err != nil {
-		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to prepare upload path"})
-		return
-	}
-
-	file, err := os.Create(destPath)
-	if err != nil {
-		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to save upload"})
-		return
-	}
-	defer file.Close()
-
-	if _, err := io.Copy(file, ctx.Request.Body); err != nil {
-		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to write upload"})
-		return
-	}
-
-	ctx.Status(http.StatusOK)
-}
-
-func decodeObjectKey(raw string) (string, error) {
-	objectKey := strings.TrimPrefix(raw, "/")
-	if objectKey == "" {
-		return "", fmt.Errorf("empty key")
-	}
-
-	segments := strings.Split(objectKey, "/")
-	for i, segment := range segments {
-		unescaped, err := url.PathUnescape(segment)
-		if err != nil {
-			return "", err
-		}
-		if unescaped == "" || strings.Contains(unescaped, "..") {
-			return "", fmt.Errorf("invalid segment")
-		}
-		segments[i] = unescaped
-	}
-
-	return strings.Join(segments, "/"), nil
+	key := strings.TrimPrefix(ctx.Param("objectKey"), "/")
+	ctx.Status(localupload.StoreImage(h.uploadDir, user.Id.String(), key, ctx.Request.Body))
 }

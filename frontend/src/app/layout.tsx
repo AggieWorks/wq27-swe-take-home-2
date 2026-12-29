@@ -79,11 +79,11 @@ export const metadata: Metadata = {
     title: "Dibs - Local Deals & Discounts in Davis, CA",
     description:
       "Find and share the best deals in Davis! Stay connected with real-time discounts on food, drinks, and more.",
-    url: "https://dibs.deals",
+    url: "http://localhost:3000",
     siteName: "Dibs",
     images: [
       {
-        url: "https://dibs.deals/logo.svg",
+        url: "http://localhost:3000/logo.svg",
         width: 1200,
         height: 630,
         alt: "Dibs - UC Davis Local Deals & Discounts",

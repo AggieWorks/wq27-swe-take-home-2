@@ -209,3 +209,19 @@ func TestDeleteBusinessById_FailedRepo(t *testing.T) {
 
 	assert.Error(t, err)
 }
+
+func TestBusinessCuisineLookup(t *testing.T) {
+	repo := mock.NewMockBusinessRepository(gomock.NewController(t))
+	service := NewBusinessService(repo)
+	ctx := context.Background()
+	want := []model.Business{{Id: uuid.New(), Name: "Test Cafe"}}
+	repo.EXPECT().GetBusinessByCusineType(ctx, "Cafe").Return(want, nil)
+	got, err := service.GetBusinessByCusineType(ctx, "Cafe")
+	assert.NoError(t, err)
+	assert.Equal(t, want, got)
+
+	repo.EXPECT().GetBusinessByCusineType(ctx, "Cafe").Return(nil, assert.AnError)
+	got, err = service.GetBusinessByCusineType(ctx, "Cafe")
+	assert.ErrorIs(t, err, assert.AnError)
+	assert.Nil(t, got)
+}

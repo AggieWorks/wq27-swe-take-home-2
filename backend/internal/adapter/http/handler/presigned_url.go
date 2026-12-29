@@ -3,7 +3,9 @@ package handler
 import (
 	"net/http"
 
+	"github.com/aggieworks/dibs/internal/adapter/store/localupload"
 	"github.com/aggieworks/dibs/internal/config"
+	"github.com/aggieworks/dibs/internal/core/model"
 	"github.com/aggieworks/dibs/internal/core/port"
 	"github.com/gin-gonic/gin"
 )
@@ -33,6 +35,11 @@ func (h *PresignedUrlHandler) GeneratePresignedUrl(ctx *gin.Context) {
 	}
 
 	key := requestBody.Key
+	user, _ := ctx.MustGet("user").(*model.User)
+	if user == nil || !localupload.OwnsKey(user.Id.String(), key) {
+		ctx.AbortWithStatus(http.StatusForbidden)
+		return
+	}
 
 	// Get presigned URL from S3 service
 	presignedUrl, uploadedUrl, err := h.s3Svc.GeneratePresignedUrl(ctx, key)

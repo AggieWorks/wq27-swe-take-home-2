@@ -63,7 +63,7 @@ const EditProfileModal = (props: ModalProps) => {
         <Image
           className="absolute right-[3rem] top-[3rem] cursor-pointer"
           onClick={handleClose}
-          src="x.svg"
+          src="/x.svg"
           width={14.13}
           height={14.13}
           alt="close"
@@ -72,7 +72,7 @@ const EditProfileModal = (props: ModalProps) => {
           <p className="text-l font-medium">Edit Profile</p>
           <div className="flex flex-col items-center space-y-[1.125rem]">
             <Image
-              src="avatar_dark.svg"
+              src="/avatar_dark.svg"
               width={88}
               height={88}
               alt="profile picture"

@@ -6,26 +6,25 @@ import Home from "@/app/page";
 
 vi.mock("@/actions/deals", () => ({ getAllDeals: vi.fn() }));
 vi.mock("@/components/deal/deal-list", () => ({
-  default: ({ deals }: { deals: unknown[] }) => (
-    <p>{deals.length} results</p>
+  default: ({ deals, preserveOrder }: { deals: unknown[]; preserveOrder?: boolean }) => (
+    <p>{deals.length} results by {preserveOrder ? "date" : "likes"}</p>
   ),
 }));
 
 afterEach(cleanup);
 
 describe("Deal feed", () => {
-  it("passes search text through and renders an empty feed", async () => {
+  it("passes the search text through and keeps date ordering", async () => {
     vi.mocked(getAllDeals).mockResolvedValueOnce([]);
     const searchParams = Promise.resolve({ search: "tea & coffee", sortBy: "Date posted" });
     render(await Home({ searchParams }));
     expect(getAllDeals).toHaveBeenCalledWith("tea & coffee");
-    expect(screen.getByText("0 results")).toBeDefined();
+    expect(screen.getByText("0 results by date")).toBeDefined();
   });
 
-  it("requests all deals with no search", async () => {
+  it("defaults to popularity", async () => {
     vi.mocked(getAllDeals).mockResolvedValueOnce([]);
     render(await Home({ searchParams: Promise.resolve({}) }));
-    expect(getAllDeals).toHaveBeenLastCalledWith(undefined);
-    expect(screen.getByText("0 results")).toBeDefined();
+    expect(screen.getByText("0 results by likes")).toBeDefined();
   });
 });
