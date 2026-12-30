@@ -1,6 +1,6 @@
 # AggieWorks · Winter 2027 software engineering assessment
 
-AggieWorks is a student-run software organization at UC Davis. Dibs helps students find deals at local businesses. You’ll join an existing codebase for five hours and add **one original feature** that helps someone use Dibs.
+AggieWorks is a student-run software organization at UC Davis. Dibs helps students find deals at local businesses. You’ll join an existing codebase and add **one original feature** that helps someone use Dibs.
 
 ## What to build
 
@@ -8,37 +8,57 @@ Choose a small problem you can demonstrate from start to finish. What might help
 
 A complete submission gives someone a working path through all three layers.
 
-- **Frontend** — A user can discover the feature, take an action and understand the result. Handle at least one relevant empty, invalid or failure case.
-- **Backend** — Add or change Go API behavior. Include a meaningful decision, rule, validation or computation beyond passing data through. Preserve other callers.
-- **Database** — Use PostgreSQL for real data. A meaningful query over existing tables qualifies. If you need new persistent state, include a new numbered Goose migration and explain how to apply it. Leave existing migrations intact.
+- **Frontend:** A user can discover the feature, take an action and understand the result. Handle at least one relevant empty, invalid or failure case.
+- **Backend:** Add or change Go API behavior. Include a meaningful decision, rule, validation or computation beyond passing data through. Preserve other callers.
+- **Database:** Use PostgreSQL for real data. A meaningful query over existing tables qualifies. If you need new persistent state, include a new numbered Goose migration and explain how to apply it. Leave existing migrations intact.
 
 Show one successful use and one edge case with automated tests or repeatable manual steps and expected results. Choose a feature that can be reviewed for free. A guest-accessible feature is sufficient. No deployment, new account system, paid API, video or extra feature is required.
 
-## Five hours of active work
+## Time recommendation
 
-Get the unchanged starter running first. Downloading tools, installing starter dependencies, seeding the database, confirming the baseline works and arranging private access are outside the clock. Pause for documented starter or environment failures beyond your control. Record the error, time lost and what you tried. Contact recruiting through the application if blocked.
-
-Start the clock when you begin exploring code for your solution or choosing an idea. Count planning, feature-specific setup, implementation, debugging, tests and writing your notes. You can split the time across sessions. Reserve the last 30 minutes for checking and explaining your work. Stop at five hours and submit what works, including partial work. Describe anything unfinished and your next step.
+We recommend spending no more than 5 hours on this take-home assignment. If you run into any blockers or have questions, please reach out to us at aggieworksatucd@gmail.com.
 
 ## Start locally
 
-Use the approved starter ZIP linked in your application. Extract it and open a terminal in the folder containing this README and compose.yaml. Commands use a POSIX shell on macOS, Linux or WSL2 with Docker integration. Use Git, Docker with Compose v2, Node.js 22.x and pnpm 10.33.0. Docker supplies PostgreSQL 16, Go and the API. Host Go 1.27.x is only needed for separate Go checks.
+You’ll need Git, Docker with Compose v2, Node.js 22.x and pnpm 10.33.0. Docker supplies PostgreSQL 16, Go and the API, so you only need Go 1.27.x on your computer for separate Go checks. Commands use a POSIX shell on macOS, Linux or WSL2 with Docker integration.
 
-### 1. Save a clean starting point
+### 1. Get the starter code
 
-If you cloned the public repository, keep it untouched and start in a separate folder with the authorized ZIP. Transfer only your own edits after checking the starter revision with recruiting. Do not change a clone’s remotes. Use a fresh extracted folder outside any Git repository. Keep the hidden files, including .env.example and .gitignore.
+Everyone starts from the same commit of the public [AggieWorks starter repository](https://github.com/AggieWorks/wq27-swe-take-home-2). Copy the full commit hash from the [Notion submission guidelines](https://aggieworks.notion.site/W27-Software-Engineer-Non-Accelerate-Project-Submission-Guidelines-63e99f7761e48300a24481560d814029). Use the hash listed there, even if the public repository has newer commits.
+
+Open a terminal in a folder that isn’t already inside a Git repository. Clone the starter into a new folder:
 
 ```sh
-# If the following command prints a directory, stop and use a fresh folder.
-git rev-parse --show-toplevel 2>/dev/null || echo "Fresh folder"
+git clone https://github.com/AggieWorks/wq27-swe-take-home-2.git dibs-w27
+cd dibs-w27
 ```
 
-If you saw “Fresh folder”, continue.
+Check out the starter commit on your local `main` branch. Replace `PASTE_FULL_COMMIT_HASH` with the hash from Notion:
 
 ```sh
-git init -b main
-git add .
-git commit -m "Start from the AggieWorks W27 starter"
+git switch -C main PASTE_FULL_COMMIT_HASH
+```
+
+Git may say your branch is behind `origin/main`. That’s expected, so don’t run `git pull`.
+
+Print your current commit and check that it matches the hash in Notion:
+
+```sh
+git rev-parse HEAD
+```
+
+Remove the connection to the AggieWorks repository so you can’t push to it by accident, then list what’s left:
+
+```sh
+git remote remove origin
+git remote -v
+```
+
+The last command should print nothing. You now have your own local copy, Git history included. Run the rest of the commands from the `dibs-w27` folder unless a step says otherwise.
+
+Finally, check your tools. You should see Node.js 22 and Docker Compose version 2 or newer:
+
+```sh
 node --version
 docker compose version
 ```
@@ -91,28 +111,86 @@ Work individually. You may consult documentation, open-source libraries and AI t
 
 Credit borrowed code and resources. State which AI tools you used, for what, and how you checked their output, or write “No AI used.” You should be able to trace your implementation and explain a tradeoff without AI in an interview.
 
-## Submit privately
+## Submit your work
 
-1. Add a **My submission** section at the top of this README. Include the checklist below.
-2. On GitHub create a **new, empty private repository** under your account. Leave README, license and .gitignore initialization off. Do not fork or publish. Copy its HTTPS URL.
-3. From the project root, review the staged files and confirm no .env files with secrets, uploads or credentials are included. Substitute your own private URL below. Verify the destination before pushing.
+The public AggieWorks repository is only where you get the starter code. You’ll submit your work in a **new private repository under your own GitHub account**.
+
+### 1. Commit your work
+
+Add a **My submission** section at the top of this README that covers the [submission checklist](#my-submission-checklist). Then, from the `dibs-w27` folder, review your changes:
 
 ```sh
 git status --short
 git add -A
 git diff --cached --stat
 git diff --cached
+```
+
+Make sure no credentials, local environment files (such as `.env`), uploads or other private files are included. If the diff opens in a scrolling view, press `q` to leave it. Then commit your work and submission notes:
+
+```sh
 git commit -m "Submit my Dibs feature"
+```
+
+If Git says there is nothing to commit, your work is already committed and you can continue. If it asks who you are, run the commands it suggests to set your name and email, then commit again.
+
+### 2. Create your private repository
+
+On GitHub, [create a new repository](https://github.com/new) under your account:
+
+- Set the visibility to **Private**.
+- Leave it empty. Don’t add a README, license or `.gitignore`.
+- Don’t fork the AggieWorks repository.
+
+Copy the new repository’s HTTPS URL.
+
+### 3. Connect and push
+
+Add your private repository as the new remote. Replace the example URL with yours:
+
+```sh
 git remote add origin https://github.com/YOUR-USERNAME/YOUR-PRIVATE-REPO.git
 git remote -v
+```
+
+Check that both lines show **your** private repository, not AggieWorks. If you mistyped your URL, run `git remote set-url origin` followed by the correct URL, then check again. If Git says `origin` already exists, don’t push yet. Email us at aggieworksatucd@gmail.com first.
+
+Once the URL is correct, push your work:
+
+```sh
 git push -u origin main
+```
+
+Git may ask you to sign in. GitHub doesn’t accept your account password here, so use the browser sign-in if offered, [GitHub CLI](https://cli.github.com/) (`gh auth login`) or a personal access token. If the push is rejected because of a missing `workflow` permission, add that permission to your token, or run `gh auth refresh -s workflow` if you use GitHub CLI.
+
+Then get your final commit hash:
+
+```sh
 git rev-parse HEAD
 ```
 
-If you already committed all changes, skip the extra commit. If origin already exists, stop and verify it with recruiting. Confirm the URL and private visibility before running the push line. Never push to AggieWorks.
+Copy the whole 40-character hash.
 
-4. In Settings → Collaborators → Add people, invite only the GitHub usernames listed in the application. Personal repository collaborators can write to the repository. Reviewers will only read it. If the usernames are missing, contact recruiting before inviting anyone.
-5. Submit the private repository URL and final commit hash in the application by its stated deadline. Do not replace that commit or amend it during invitation corrections. If GitHub access is unavailable, send recruiting the hash before the deadline and request the approved restricted submission channel. Do not post files publicly. Recruiting will confirm access or contact you for an invitation correction. Keep everything private until recruiting closes, then remove access and delete your assessment copies as directed in the closing notice.
+### 4. Invite both reviewers
+
+In your private repository on GitHub, go to **Settings → Collaborators → Add people** and invite **both** reviewers:
+
+- [`kavishkartha05`](https://github.com/kavishkartha05)
+- [`suruberry`](https://github.com/suruberry)
+
+Your repository must stay private, and both reviewers need access so we can evaluate your submission. We’ll only read your code.
+
+### 5. Submit your application
+
+In the [AggieWorks application](https://airtable.com/appC96PWvkKcLHzqa/pagGrs0jK6gkozulR/form), submit the following by the posted deadline:
+
+- Your private GitHub repository URL.
+- Your full final commit hash.
+- Confirmation that your repository is private and both reviewers have been invited.
+
+We use the commit hash to evaluate the exact version of your work that you submitted. Please don’t amend, delete or replace that commit after submitting. Keep it available, along with reviewer access, until recruitment concludes. After that, follow our closing instructions to remove reviewer access and delete your assessment copies.
+
+If you have trouble with any of these steps, email aggieworksatucd@gmail.com before the deadline. Please don’t share your code publicly.
 
 ### My submission checklist
 
@@ -122,4 +200,4 @@ If you already committed all changes, skip the extra commit. If origin already e
 - [ ] Report time spent, setup interruptions, known limitations and unfinished work.
 - [ ] Include AI disclosure and credits. Optional screenshots or a short demo must stay private.
 
-We’ll review your feature, how you approached the problem, and how your changes fit into the existing codebase. Be ready to walk us through your implementation, explain a tradeoff you made, and show how you verified that it works. Keep your scope manageable within the five-hour limit. A focused, well-executed feature is plenty.
+We’ll review your feature, how you approached the problem, and how your changes fit into the existing codebase. Be ready to walk us through your implementation, explain a tradeoff you made, and show how you verified that it works. Keep your scope manageable. A focused, well-executed feature is plenty.
