@@ -153,7 +153,7 @@ git remote add origin https://github.com/YOUR-USERNAME/YOUR-PRIVATE-REPO.git
 git remote -v
 ```
 
-Check that both lines show **your** private repository, not AggieWorks. If the URL is wrong, run `git remote set-url origin` followed by the correct URL, then check again.
+Check that both lines show **your** private repository, not AggieWorks. If you mistyped your URL, run `git remote set-url origin` followed by the correct URL, then check again. If Git says `origin` already exists, don’t push yet. Email us at aggieworksatucd@gmail.com first.
 
 Once the URL is correct, push your work:
 
